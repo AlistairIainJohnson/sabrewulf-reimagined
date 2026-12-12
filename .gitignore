@@ -34,6 +34,7 @@ __pycache__/
 # Cloudflare Worker local secrets
 backend/cloudflare_worker/.dev.vars
 backend/cloudflare_worker/.wrangler/
+.wrangler/
 
 # OS
 .DS_Store

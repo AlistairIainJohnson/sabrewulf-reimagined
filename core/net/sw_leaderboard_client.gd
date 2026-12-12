@@ -4,7 +4,7 @@ extends Node
 signal leaderboard_loaded(entries: Array, is_global: bool)
 signal score_submitted(success: bool, entries: Array, is_global: bool)
 
-const DEFAULT_ENDPOINT_URL: String = ""
+const DEFAULT_ENDPOINT_URL: String = "https://sabrewulf-leaderboard.reimagined-games.workers.dev/leaderboard"
 
 var endpoint_url: String = DEFAULT_ENDPOINT_URL
 var _get_req: HTTPRequest

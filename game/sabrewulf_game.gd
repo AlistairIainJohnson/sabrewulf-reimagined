@@ -97,7 +97,8 @@ func _ready() -> void:
 		session.submit_high_score(sc, player_name, session.mode, pct)
 		_save_hall_of_fame()
 		leaderboard_client.set_fallback_entries(session.hall_of_fame)
-		if not session.invulnerable_mode and not session.infinite_lives_mode:
+		var reveal_cheat := _minimap != null and _minimap.reveal_amulets
+		if not session.invulnerable_mode and not session.infinite_lives_mode and not reveal_cheat:
 			leaderboard_client.submit_score(player_name, sc, "HD", pct)
 	)
 	_end_screen.retry_requested.connect(func(): start_session(_last_mode, _last_2p))
