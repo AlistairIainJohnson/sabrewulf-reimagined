@@ -8,6 +8,7 @@
 - **Logical Playfield**: `256×192` (`X: 0..256-w`, `Y: 39..191`, `Y < 39` reserved for HUD). Velocities use signed `1/16`-pixel sub-pixel accumulators (`4096×3072` sub-pixel space).
 - **Base Viewport**: `1920×1080` (`canvas_items` / `expand`), framing a `1440×1080` 4:3 core playfield with widescreen jungle canopy silhouettes.
 - **Simulation / Presentation Decoupling**: `core/sim/` has zero `Node2D`/rendering/audio dependencies and communicates solely via typed signals and state snapshots. Never couple gameplay logic to rendered pixel colours (use `OrchidEffectState` enum).
+- **Leaderboard Cheat Exclusion**: Any cheat or map-reveal toggle in `SwSettingsDialog` (e.g. `invulnerable_mode`, `infinite_lives_mode`, `reveal_amulets`) must be excluded from global leaderboard submission in `game/sabrewulf_game.gd`.
 
 ## Web Platform & WebGL 2 Invariants
 - `audio/general/default_playback_type.web = 0` (Stream mode) and `audio/driver/output_latency.web = 150` in `project.godot`.

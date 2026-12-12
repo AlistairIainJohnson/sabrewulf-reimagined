@@ -2,9 +2,10 @@
  * Sabre Wulf Reimagined — Shared Global Leaderboard (Cloudflare Worker + KV)
  *
  * Endpoints:
- *   GET    /leaderboard?limit=10  -> { entries: [{ name, score, mode, pct, created_at }], is_global: true }
- *   POST   /leaderboard           -> validates { name, score, mode, pct }, rate-limits by IP, stores top 50 in KV, returns updated top 10
- *   DELETE /leaderboard           -> admin-only (Bearer ADMIN_TOKEN): clears board or removes ?name=...&score=... entry
+ *   GET    /leaderboard?limit=10          -> { entries: [{ id, name, score, mode, pct, created_at }], is_global: true }
+ *   GET    /leaderboard?includeIp=1       -> admin-only (Bearer ADMIN_TOKEN): includes stored IP addresses
+ *   POST   /leaderboard                   -> validates { name, score, mode, pct }, rate-limits by IP, stores top 50 (with id + ip) in KV, returns public top 10
+ *   DELETE /leaderboard                   -> admin-only (Bearer ADMIN_TOKEN): removes by ?id=..., ?ip=..., ?name=...&score=..., or ?all=1
  */
 
 const KV_KEY = "sabrewulf_leaderboard_v1";
@@ -15,8 +16,8 @@ const RATE_LIMIT_MAX_POSTS = 5;
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type",
+  "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization",
 };
 
 function jsonResponse(payload, status = 200) {
@@ -40,9 +41,25 @@ async function readBoard(env) {
   return Array.isArray(raw) ? raw : [];
 }
 
-async function checkRateLimit(request, env) {
-  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  const key = `rl:${ip}`;
+function toPublicEntry(entry) {
+  return {
+    id: entry.id,
+    name: entry.name,
+    score: entry.score,
+    mode: entry.mode,
+    pct: entry.pct,
+    created_at: entry.created_at,
+  };
+}
+
+function isAuthorized(request, env) {
+  const token = env.ADMIN_TOKEN;
+  const auth = request.headers.get("Authorization") || "";
+  return Boolean(token && auth === `Bearer ${token}`);
+}
+
+async function checkRateLimit(request, env, ip) {
+  const key = `rl:${ip || "unknown"}`;
   const current = Number(await env.LEADERBOARD_KV.get(key)) || 0;
   if (current >= RATE_LIMIT_MAX_POSTS) {
     return false;
@@ -65,11 +82,22 @@ export default {
     if (request.method === "GET") {
       const limit = Math.min(50, Math.max(1, Number(url.searchParams.get("limit") || 10)));
       const board = await readBoard(env);
-      return jsonResponse({ entries: board.slice(0, limit), is_global: true });
+      const includeIp = url.searchParams.get("includeIp") === "1";
+      if (includeIp) {
+        if (!env.ADMIN_TOKEN) {
+          return jsonResponse({ error: "Admin token not configured" }, 501);
+        }
+        if (!isAuthorized(request, env)) {
+          return jsonResponse({ error: "Unauthorized" }, 401);
+        }
+        return jsonResponse({ entries: board.slice(0, limit), is_global: true });
+      }
+      return jsonResponse({ entries: board.slice(0, limit).map(toPublicEntry), is_global: true });
     }
 
     if (request.method === "POST") {
-      const allowed = await checkRateLimit(request, env);
+      const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+      const allowed = await checkRateLimit(request, env, ip);
       if (!allowed) {
         return jsonResponse({ error: "Rate limit exceeded" }, 429);
       }
@@ -93,11 +121,13 @@ export default {
       }
 
       const entry = {
+        id: crypto.randomUUID(),
         name: sanitizeName(body.name),
         score,
         mode: body.mode === "84" ? "84" : "HD",
         pct: Math.min(100, Math.max(0, Math.round(rawPct * 10) / 10)),
         created_at: new Date().toISOString(),
+        ip,
       };
 
       const board = await readBoard(env);
@@ -106,32 +136,49 @@ export default {
       const trimmed = board.slice(0, MAX_STORED);
       await env.LEADERBOARD_KV.put(KV_KEY, JSON.stringify(trimmed));
 
-      return jsonResponse({ ok: true, entries: trimmed.slice(0, 10), is_global: true }, 201);
+      const rank = trimmed.findIndex((item) => item.id === entry.id) + 1;
+      return jsonResponse(
+        { ok: true, rank, entry: toPublicEntry(entry), entries: trimmed.slice(0, 10).map(toPublicEntry), is_global: true },
+        201
+      );
     }
 
     if (request.method === "DELETE") {
       if (!env.ADMIN_TOKEN) {
         return jsonResponse({ error: "Admin token not configured" }, 501);
       }
-      const auth = request.headers.get("Authorization") || "";
-      if (auth !== `Bearer ${env.ADMIN_TOKEN}`) {
+      if (!isAuthorized(request, env)) {
         return jsonResponse({ error: "Unauthorized" }, 401);
       }
+      const id = url.searchParams.get("id");
+      const targetIp = url.searchParams.get("ip");
       const targetName = url.searchParams.get("name");
       const targetScore = url.searchParams.get("score");
+      const clearAll = url.searchParams.get("all") === "1";
+      if (!id && !targetIp && !targetName && targetScore === null && !clearAll) {
+        return jsonResponse({ error: "Missing id, ip, name/score, or all=1 query parameter" }, 400);
+      }
+      const board = await readBoard(env);
       let nextBoard = [];
-      if (targetName || targetScore) {
-        const board = await readBoard(env);
+      if (!clearAll) {
         const cleanTarget = targetName ? sanitizeName(targetName) : null;
         const numScore = targetScore !== null ? Math.floor(Number(targetScore)) : null;
         nextBoard = board.filter((e) => {
-          if (cleanTarget && e.name !== cleanTarget) return true;
-          if (numScore !== null && e.score !== numScore) return true;
-          return false;
+          if (id && e.id === id) return false;
+          if (targetIp && e.ip === targetIp) return false;
+          if ((cleanTarget || numScore !== null) && (!cleanTarget || e.name === cleanTarget) && (numScore === null || e.score === numScore)) {
+            return false;
+          }
+          return true;
         });
       }
       await env.LEADERBOARD_KV.put(KV_KEY, JSON.stringify(nextBoard));
-      return jsonResponse({ ok: true, entries: nextBoard.slice(0, 10), is_global: true });
+      return jsonResponse({
+        ok: true,
+        removed: board.length - nextBoard.length,
+        entries: nextBoard.slice(0, 10).map(toPublicEntry),
+        is_global: true,
+      });
     }
 
     return jsonResponse({ error: "Method not allowed" }, 405);
