@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "project": "Sabre Wulf Reimagined",
+  "version": "1.0.0",
+  "description": "Record of original intellectual property, disassemblies, open-source tooling, audio, and art attributions. Personal non-commercial homage only.",
+  "attributions": [
+    {
+      "id": "sabrewulf_original_game",
+      "category": "Original Game Concept & Intellectual Property",
+      "name": "Sabre Wulf (1984)",
+      "creators": [
+        "Tim Stamper",
+        "Chris Stamper"
+      ],
+      "original_publisher": "Ultimate Play the Game (Ashby Computers & Graphics Ltd)",
+      "platform": "Sinclair ZX Spectrum 48K",
+      "license": "Copyright © 1984 Ultimate Play the Game / Rights held by Microsoft (Rare Ltd). Used here strictly as a personal, non-commercial homage and technical reimagining.",
+      "usage_in_project": "Core jungle labyrinth gameplay, 16x16 256-room maze, 48 location templates, 5 magical orchids, 4-piece Amulet of ACG, Guardian gate, 14 nasty species, and 1P/2P scoring rules.",
+      "source_or_url": "https://en.wikipedia.org/wiki/Sabre_Wulf"
+    },
+    {
+      "id": "pobtastic_ultimate_disassembly",
+      "category": "Research & Disassembly",
+      "name": "pobtastic/ultimate (Sabre Wulf SkoolKit Disassembly)",
+      "creators": [
+        "pobtastic"
+      ],
+      "license": "Open Source / Educational Reference",
+      "usage_in_project": "Authoritative Z80 routines, 1/16-pixel sub-pixel velocity math (A44B), world map (6066), room templates (6166), flora blocks (70BC+), sprites (BF84/D4B8), music notes (BDD2), and actor pool (9702).",
+      "source_or_url": "https://github.com/pobtastic/ultimate"
+    },
+    {
+      "id": "icemark_sabrewulf_format",
+      "category": "Research & Data Format Specification",
+      "name": "Sabre Wulf Data Format Specification",
+      "creators": [
+        "Icemark"
+      ],
+      "license": "Educational Reference",
+      "usage_in_project": "Cross-check for memory map (0x6036-0xDC6C), 12-byte actor layout, and 41 background graphic addresses.",
+      "source_or_url": "https://www.icemark.com/dataformats/sabrewulf/index.html"
+    },
+    {
+      "id": "godot_engine",
+      "category": "Game Engine",
+      "name": "Godot Engine (v4.7.2 Standard)",
+      "creators": [
+        "Juan Linietsky",
+        "Ariel Manzur",
+        "Godot Engine Contributors"
+      ],
+      "license": "MIT License",
+      "license_url": "https://godotengine.org/license",
+      "usage_in_project": "Core 2D runtime engine, GDScript 2.0, 50 Hz physics tick, shaders, particles, and WebGL2 export.",
+      "source_or_url": "https://godotengine.org/"
+    },
+    {
+      "id": "gut_testing_framework",
+      "category": "Testing Framework",
+      "name": "GUT (Godot Unit Test) v9.6.1",
+      "creators": [
+        "Tom 'Butch' Wesley"
+      ],
+      "license": "MIT License",
+      "usage_in_project": "Automated headless unit and 50 Hz simulation parity tests.",
+      "source_or_url": "https://github.com/bitwes/Gut"
+    },
+    {
+      "id": "metamorphous_font",
+      "category": "Typography & Font",
+      "name": "Metamorphous Regular",
+      "creators": [
+        "James Grieshaber",
+        "Sorkin Type Co"
+      ],
+      "license": "SIL Open Font License, Version 1.1 (OFL-1.1)",
+      "license_url": "http://scripts.sil.org/OFL",
+      "usage_in_project": "Primary UI and expedition HUD typeface (res://assets/fonts/Metamorphous-Regular.ttf).",
+      "source_or_url": "https://fonts.google.com/specimen/Metamorphous"
+    },
+    {
+      "id": "anonymous_pro_font",
+      "category": "Typography & Font",
+      "name": "Anonymous Pro Bold",
+      "creators": [
+        "Mark Simonson"
+      ],
+      "license": "SIL Open Font License, Version 1.1 (OFL-1.1)",
+      "license_url": "http://scripts.sil.org/OFL",
+      "usage_in_project": "Classic Spectrum / monospace HUD typeface (res://assets/fonts/AnonymousPro-Bold.ttf).",
+      "source_or_url": "https://www.marksimonson.com/fonts/view/anonymous-pro"
+    },
+    {
+      "id": "bach_musical_motifs",
+      "category": "Music & Sound Design",
+      "name": "Original 1984 Bach-Derived Beeper Melodies",
+      "creators": [
+        "Johann Sebastian Bach",
+        "Ultimate Play the Game"
+      ],
+      "license": "Public Domain (Bach compositions) / © 1984 Ultimate Play the Game (1-bit arrangements)",
+      "usage_in_project": "Baroque melodic motifs at BDD2 arranged for chamber orchestra in Reimagined Mode and 1-bit synthesis in Classic Mode.",
+      "source_or_url": "https://skoolkit.arcadegeek.co.uk/ultimate/sabrewulf/asm/BDD2.html"
+    },
+    {
+      "id": "generaluser_gs_soundfont",
+      "category": "Music & Sound Design",
+      "name": "GeneralUser GS SoundFont (v1.471)",
+      "creators": [
+        "S. Christian Collins"
+      ],
+      "license": "Permissive (Free for musical production and software use)",
+      "usage_in_project": "Offline FluidSynth orchestral rendering for Baroque chamber music cues.",
+      "source_or_url": "https://schristiancollins.com/generaluser.php"
+    },
+    {
+      "id": "blender_3d_suite",
+      "category": "Offline 3D-to-2D Art Pipeline",
+      "name": "Blender (v5.3.0)",
+      "creators": [
+        "Blender Foundation"
+      ],
+      "license": "GNU GPL v3+",
+      "usage_in_project": "Headless EEVEE 3D-to-2D orthographic sprite rendering for Sabreman, Immortals, Orchids, Amulets, and 14 Nasty species (tools/asset_pipeline/render_3d_sprites.py).",
+      "source_or_url": "https://www.blender.org/"
+    },
+    {
+      "id": "python_dsp_imaging",
+      "category": "Offline Tooling Libraries",
+      "name": "NumPy, SciPy, Pillow, Mido, JSONSchema, HTTPX & Vorbis (oggenc)",
+      "creators": [
+        "Python Open Source Contributors",
+        "Xiph.Org Foundation"
+      ],
+      "license": "BSD / MIT / HPND",
+      "usage_in_project": "Disassembly extraction, Rousseau flora upscaling, Sobel 2D normal maps, Baroque chamber/soundscape synthesis, and schema validation.",
+      "source_or_url": "https://pypi.org/"
+    }
+  ]
+}

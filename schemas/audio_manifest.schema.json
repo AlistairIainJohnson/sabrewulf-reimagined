@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["beeper_sequences"],
+  "properties": {
+    "beeper_sequences": {
+      "type": "object",
+      "required": ["MainTune", "GameOverTune", "PoemTune", "StartUpTune"],
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

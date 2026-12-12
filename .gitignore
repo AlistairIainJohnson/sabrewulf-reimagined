@@ -1,0 +1,39 @@
+# Reference repositories & local-only 1984 mode assets/scripts
+reference/
+tools/disassembly_pipeline/
+data/sprites_classic.json
+data/audio_manifest.json
+game/views/classic_renderer.gd
+game/views/classic_renderer.gd.uid
+core/audio/sw_beeper_synth.gd
+core/audio/sw_beeper_synth.gd.uid
+core/shaders/crt_subtle.gdshader
+core/shaders/crt_subtle.gdshader.uid
+
+#inspiration
+background/
+
+# Godot 4
+.godot/
+*.import.bak
+export_presets.cfg.bak
+
+# Verification & build artifacts
+_verify/
+build/
+dist/
+*.tmp
+
+# Python / uv / audio cache
+tools/.venv/
+tools/audio_pipeline/.soundfonts/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Cloudflare Worker local secrets
+backend/cloudflare_worker/.dev.vars
+backend/cloudflare_worker/.wrangler/
+
+# OS
+.DS_Store

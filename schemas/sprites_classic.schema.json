@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["sprite_table", "sprite_blocks"],
+  "properties": {
+    "sprite_table": {
+      "type": "array",
+      "minItems": 196,
+      "maxItems": 196,
+      "items": { "type": "string", "pattern": "^0x[0-9A-F]{4}$" }
+    },
+    "sprite_blocks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["width_bytes", "width_px", "height_px", "pixels"],
+        "properties": {
+          "width_bytes": { "type": "integer", "minimum": 0, "maximum": 8 },
+          "width_px": { "type": "integer", "minimum": 0, "maximum": 64 },
+          "height_px": { "type": "integer", "minimum": 0, "maximum": 64 },
+          "pixels": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 255 } }
+        }
+      }
+    }
+  }
+}

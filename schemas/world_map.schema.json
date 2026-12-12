@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["grid_width", "grid_height", "grid", "room_templates", "flora_blocks"],
+  "properties": {
+    "grid_width": { "type": "integer", "const": 16 },
+    "grid_height": { "type": "integer", "const": 16 },
+    "grid": {
+      "type": "array",
+      "minItems": 256,
+      "maxItems": 256,
+      "items": { "type": "integer", "minimum": 0, "maximum": 47 }
+    },
+    "room_templates": {
+      "type": "array",
+      "minItems": 48,
+      "maxItems": 48,
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["bg_addr", "x", "y"],
+          "properties": {
+            "bg_addr": { "type": "string", "pattern": "^0x[0-9A-F]{4}$" },
+            "x": { "type": "integer", "minimum": 0, "maximum": 255 },
+            "y": { "type": "integer", "minimum": 0, "maximum": 191 }
+          }
+        }
+      }
+    },
+    "flora_blocks": {
+      "type": "object",
+      "minProperties": 41,
+      "maxProperties": 41,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["width_px", "height_px", "width_bytes", "pixels", "attr_width", "attr_height", "attrs"],
+        "properties": {
+          "width_px": { "type": "integer", "minimum": 8, "maximum": 256 },
+          "height_px": { "type": "integer", "minimum": 1, "maximum": 192 },
+          "width_bytes": { "type": "integer", "minimum": 1, "maximum": 32 },
+          "pixels": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 255 } },
+          "attr_width": { "type": "integer", "minimum": 1, "maximum": 32 },
+          "attr_height": { "type": "integer", "minimum": 1, "maximum": 24 },
+          "attrs": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 255 } }
+        }
+      }
+    }
+  }
+}
