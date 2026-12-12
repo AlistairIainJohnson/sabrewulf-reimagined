@@ -144,6 +144,8 @@ func _apply_settings(cfg: Dictionary) -> void:
 		bool(cfg.get("modern_sword", false))
 	)
 	session.preserve_shared_orchid_state = bool(cfg.get("shared_orchid", false))
+	if _minimap != null:
+		_minimap.set_reveal_amulets(bool(cfg.get("reveal_amulets_on_map", false)))
 	if _menus != null:
 		_menus.update_start_label(session.mode, int(cfg.get("players", 1)) == 2)
 	audio_manager.set_volumes(

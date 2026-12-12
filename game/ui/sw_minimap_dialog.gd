@@ -11,6 +11,7 @@ var _map_canvas: Control
 var _cell_colors: PackedColorArray = PackedColorArray()
 var _info_lbl: Label
 var _last_hover_room: int = -1
+var reveal_amulets: bool = false
 
 func _init() -> void:
 	layer = 25
@@ -47,6 +48,11 @@ func setup(session: SwGameSession) -> void:
 	_info_lbl.add_theme_font_size_override("font_size", 20)
 	vbox.add_child(_info_lbl)
 
+func set_reveal_amulets(enabled: bool) -> void:
+	reveal_amulets = enabled
+	if _panel != null and _panel.visible:
+		refresh()
+
 func toggle_map() -> void:
 	_panel.visible = not _panel.visible
 	if _panel.visible:
@@ -64,7 +70,7 @@ func refresh() -> void:
 			col = Color(0.28, 0.56, 0.30)
 		elif count >= 2:
 			col = Color(0.22, 0.88, 0.42)
-		if r in _session.discovered_amulet_rooms:
+		if _is_amulet_visible_in_room(r):
 			col = Color(0.95, 0.65, 0.15)
 		if r == SwConstants.GUARDIAN_ROOM:
 			col = Color(0.22, 0.78, 0.88)
@@ -116,9 +122,21 @@ func _inspect_room(r: int) -> void:
 		tags.append("YOU ARE HERE")
 	if r == SwConstants.GUARDIAN_ROOM:
 		tags.append("GUARDIAN GATE")
-	if r in _session.discovered_amulet_rooms:
+	if _is_amulet_visible_in_room(r):
 		tags.append("AMULET PIECE")
 	if r in _session.discovered_life_rooms:
 		tags.append("EXTRA LIFE STATUE")
 	var tag_str := "  |  ".join(tags) if not tags.is_empty() else "Jungle"
 	_info_lbl.text = "Room 0x%02X (%d,%d)  —  Visited: %d/2  —  %s" % [r, r & 0x0F, r >> 4, mini(2, cnt), tag_str]
+
+func _is_amulet_visible_in_room(r: int) -> bool:
+	if _session == null:
+		return false
+	if r in _session.discovered_amulet_rooms:
+		return true
+	if reveal_amulets:
+		for i in range(_session.amulet_actors.size()):
+			var aa := _session.amulet_actors[i]
+			if aa.active and aa.room == r and (_session.sabreman.amulet_mask & (1 << i)) == 0:
+				return true
+	return false

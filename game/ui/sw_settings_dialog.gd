@@ -12,6 +12,7 @@ var _invuln_chk: CheckButton
 var _inf_lives_chk: CheckButton
 var _modern_sword_chk: CheckButton
 var _shared_orchid_chk: CheckButton
+var _reveal_amulets_chk: CheckButton
 var _music_slider: HSlider
 var _sfx_slider: HSlider
 var _amb_slider: HSlider
@@ -22,6 +23,7 @@ var config: Dictionary = {
 	"infinite_lives": false,
 	"modern_sword": false,
 	"shared_orchid": false,
+	"reveal_amulets_on_map": false,
 	"music_vol": 0.8,
 	"sfx_vol": 0.9,
 	"ambience_vol": 0.7,
@@ -60,6 +62,7 @@ func _build_ui() -> void:
 	_inf_lives_chk = _add_toggle(vbox, "Infinite Lives", bool(config["infinite_lives"]), func(v: bool): config["infinite_lives"] = v; _emit_and_save())
 	_modern_sword_chk = _add_toggle(vbox, "Modern Sword Forgiveness (Wider Reach)", bool(config["modern_sword"]), func(v: bool): config["modern_sword"] = v; _emit_and_save())
 	_shared_orchid_chk = _add_toggle(vbox, "Shared Orchid Timer Across Rooms", bool(config["shared_orchid"]), func(v: bool): config["shared_orchid"] = v; _emit_and_save())
+	_reveal_amulets_chk = _add_toggle(vbox, "Reveal Amulets on Map (Cheat)", bool(config["reveal_amulets_on_map"]), func(v: bool): config["reveal_amulets_on_map"] = v; _emit_and_save())
 
 	_music_slider = _add_slider(vbox, "Music Volume", float(config["music_vol"]), func(v: float): config["music_vol"] = v; _emit_and_save())
 	_sfx_slider = _add_slider(vbox, "SFX Volume", float(config["sfx_vol"]), func(v: float): config["sfx_vol"] = v; _emit_and_save())
