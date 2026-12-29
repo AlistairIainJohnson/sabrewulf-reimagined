@@ -12,6 +12,10 @@ SPRITE_DIR = ROOT / "assets" / "sprites"
 
 REQUIRED = [
     "sabreman_walk1", "sabreman_walk2", "sabreman_attack", "sabreman_sit",
+    "sabreman_n_walk1", "sabreman_n_walk2",
+    "sabreman_s_walk1", "sabreman_s_walk2",
+    "sabreman_ne_walk1", "sabreman_ne_walk2",
+    "sabreman_se_walk1", "sabreman_se_walk2",
     "wulf", "rhino", "hippo", "tribesman", "guardian", "fire",
     "orchid_white", "orchid_cyan", "orchid_red", "orchid_purple", "orchid_yellow",
     "amulet_0", "amulet_1", "amulet_2", "amulet_3", "treasure", "extra_life",

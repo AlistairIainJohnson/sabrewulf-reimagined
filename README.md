@@ -55,5 +55,7 @@ uv run --directory tools python audio_pipeline/compose_score.py
 uv run --directory tools python audio_pipeline/render_soundscapes.py
 ```
 
-## Attributions
-***Sabre Wulf* (1984)** is © 1984 Tim & Chris Stamper / Ultimate Play the Game (rights held by Microsoft / Rare Ltd). Full machine-readable attributions are maintained in [`attributions.json`](attributions.json).
+## License & Attributions
+- **Code**: Original source code and tooling created for *Sabre Wulf Reimagined* are licensed under the [MIT License](LICENSE).
+- **Art & Audio**: Newly created HD art, flora tiles, normal maps, and arranged audio assets in `assets/` are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- **Original IP & Third-Party Assets**: ***Sabre Wulf* (1984)** is © 1984 Tim & Chris Stamper / Ultimate Play the Game (rights held by Microsoft / Rare Ltd). Full machine-readable attributions are maintained in [`attributions.json`](attributions.json).

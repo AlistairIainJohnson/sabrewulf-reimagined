@@ -9,8 +9,20 @@ enum LifeState {
 	DEAD = 4,
 }
 
+enum FacingDir {
+	E = 0,
+	NE = 1,
+	N = 2,
+	NW = 3,
+	W = 4,
+	SW = 5,
+	S = 6,
+	SE = 7,
+}
+
 var actor: SwActor = SwActor.new()
 var life_state: int = LifeState.WALKING
+var facing_dir: int = FacingDir.E
 var orchid_state: int = SwConstants.OrchidEffectState.NONE
 var orchid_timer: int = 0
 var attack_timer: int = 0
@@ -35,6 +47,7 @@ func reset_for_start(start_room: int = SwConstants.START_ROOM, px: int = 0x78, p
 	actor.vx_16th = 0
 	actor.vy_16th = 0
 	actor.facing_right = true
+	facing_dir = FacingDir.E
 	life_state = LifeState.WALKING
 	orchid_state = SwConstants.OrchidEffectState.NONE
 	orchid_timer = 0
@@ -134,6 +147,7 @@ func step(input_dir: Vector2i, want_attack: bool, colliders: Array[Rect2i], corn
 	var dir := input_dir
 	if orchid_state == SwConstants.OrchidEffectState.PURPLE_INVERT_INVULN:
 		dir = Vector2i(-dir.x, -dir.y)
+	_update_facing_dir(dir)
 
 	if life_state == LifeState.ATTACKING:
 		attack_timer -= 1
@@ -210,6 +224,28 @@ func step(input_dir: Vector2i, want_attack: bool, colliders: Array[Rect2i], corn
 			anim_frame = (anim_frame + 1) & 3
 
 	return edge_flags
+
+func _update_facing_dir(dir: Vector2i) -> void:
+	var sx := signi(dir.x)
+	var sy := signi(dir.y)
+	if sx == 0 and sy == 0:
+		return
+	if sx > 0 and sy == 0:
+		facing_dir = FacingDir.E
+	elif sx > 0 and sy < 0:
+		facing_dir = FacingDir.NE
+	elif sx == 0 and sy < 0:
+		facing_dir = FacingDir.N
+	elif sx < 0 and sy < 0:
+		facing_dir = FacingDir.NW
+	elif sx < 0 and sy == 0:
+		facing_dir = FacingDir.W
+	elif sx < 0 and sy > 0:
+		facing_dir = FacingDir.SW
+	elif sx == 0 and sy > 0:
+		facing_dir = FacingDir.S
+	else:
+		facing_dir = FacingDir.SE
 
 func _apply_friction(v: int) -> int:
 	if v > 0:

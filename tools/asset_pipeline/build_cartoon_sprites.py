@@ -180,6 +180,136 @@ def build_sabreman_dead() -> None:
     save_supersampled(img, "sabreman_dead")
 
 
+def build_sabreman_dir(pose: str, direction: str) -> None:
+    """Build 2x-supersampled directional walk frames for N, S, NE, SE (NW/SW use flip_h)."""
+    img, d = new_canvas(256)
+    step = 0 if pose == "walk1" else 1
+
+    if direction == "n":
+        # Sabre held behind right shoulder
+        draw_outlined_poly(d, [(154, 132), (190, 78), (200, 86), (164, 142)], (220, 236, 248, 255), 5)
+        d.ellipse((148, 130, 166, 148), fill=(242, 198, 56, 255), outline=INK, width=4)
+        # Boots (back view, alternating stride)
+        ly = 0 if step == 0 else -8
+        ry = -8 if step == 0 else 0
+        draw_outlined_ellipse(d, (90, 172 + ly, 120, 210 + ly), (104, 62, 34, 255), 6)
+        draw_outlined_ellipse(d, (86, 196 + ly, 124, 224 + ly), (138, 82, 42, 255), 6)
+        draw_outlined_ellipse(d, (136, 172 + ry, 166, 210 + ry), (124, 76, 42, 255), 6)
+        draw_outlined_ellipse(d, (132, 196 + ry, 170, 224 + ry), (154, 94, 48, 255), 6)
+        # Back of safari tunic + belt
+        draw_outlined_ellipse(d, (82, 118, 174, 194), (206, 172, 102, 255), 6)
+        d.arc((92, 128, 164, 184), 205, 335, fill=(186, 152, 86, 255), width=5)
+        d.rectangle((84, 156, 172, 172), fill=(112, 64, 32, 255), outline=INK, width=4)
+        # Back of head + ears
+        draw_outlined_ellipse(d, (78, 80, 96, 104), (242, 178, 142, 255), 4)
+        draw_outlined_ellipse(d, (160, 80, 178, 104), (242, 178, 142, 255), 4)
+        draw_outlined_ellipse(d, (88, 56, 168, 132), (246, 196, 156, 255), 6)
+        draw_outlined_ellipse(d, (92, 84, 164, 130), (118, 66, 36, 255), 4)
+        # Back of pith helmet + full brim
+        draw_outlined_ellipse(d, (80, 26, 176, 84), (246, 238, 208, 255), 6)
+        d.ellipse((96, 34, 154, 58), fill=(255, 252, 238, 255))
+        d.arc((82, 52, 174, 82), 10, 170, fill=(168, 122, 62, 255), width=8)
+        draw_outlined_ellipse(d, (66, 60, 190, 88), (236, 224, 186, 255), 5)
+
+    elif direction == "s":
+        # Boots (front view, alternating stride)
+        ly = 4 if step == 0 else -6
+        ry = -6 if step == 0 else 4
+        draw_outlined_ellipse(d, (90, 172 + ly, 120, 210 + ly), (104, 62, 34, 255), 6)
+        draw_outlined_ellipse(d, (84, 198 + ly, 124, 228 + ly), (138, 82, 42, 255), 6)
+        draw_outlined_ellipse(d, (136, 172 + ry, 166, 210 + ry), (124, 76, 42, 255), 6)
+        draw_outlined_ellipse(d, (132, 198 + ry, 172, 228 + ry), (154, 94, 48, 255), 6)
+        # Front of safari tunic + centered brass buckle
+        draw_outlined_ellipse(d, (82, 118, 174, 194), (206, 172, 102, 255), 6)
+        d.arc((92, 126, 164, 186), 210, 330, fill=(235, 208, 142, 255), width=5)
+        d.rectangle((84, 156, 172, 172), fill=(112, 64, 32, 255), outline=INK, width=4)
+        d.rectangle((118, 154, 138, 174), fill=(242, 198, 56, 255), outline=INK, width=4)
+        # Front-facing head
+        draw_outlined_ellipse(d, (86, 54, 170, 134), (246, 196, 156, 255), 6)
+        d.ellipse((96, 98, 114, 112), fill=(242, 142, 132, 190))
+        d.ellipse((142, 98, 160, 112), fill=(242, 142, 132, 190))
+        draw_cute_eye(d, 114, 86, 11, 0)
+        draw_cute_eye(d, 142, 86, 11, 0)
+        draw_outlined_ellipse(d, (120, 90, 136, 108), (242, 168, 132, 255), 4)
+        draw_outlined_ellipse(d, (98, 104, 128, 122), (118, 66, 36, 255), 4)
+        draw_outlined_ellipse(d, (128, 104, 158, 122), (118, 66, 36, 255), 4)
+        # Front pith helmet
+        draw_outlined_ellipse(d, (80, 26, 176, 82), (246, 238, 208, 255), 6)
+        d.ellipse((98, 34, 156, 58), fill=(255, 252, 238, 255))
+        d.arc((82, 52, 174, 80), 10, 170, fill=(168, 122, 62, 255), width=8)
+        draw_outlined_ellipse(d, (66, 58, 190, 82), (236, 224, 186, 255), 5)
+        # Sabre held at his right side
+        draw_outlined_ellipse(d, (150, 128, 184, 156), (206, 172, 102, 255), 5)
+        draw_outlined_poly(d, [(172, 140), (196, 188), (184, 194), (162, 146)], (220, 236, 248, 255), 5)
+        d.ellipse((160, 136, 178, 154), fill=(242, 198, 56, 255), outline=INK, width=4)
+
+    elif direction == "ne":
+        # Sabre angled up-right behind shoulder
+        draw_outlined_poly(d, [(154, 132), (196, 80), (206, 90), (162, 142)], (220, 236, 248, 255), 5)
+        d.ellipse((148, 130, 166, 148), fill=(242, 198, 56, 255), outline=INK, width=4)
+        # Boots (3/4 back-right stride)
+        if step == 0:
+            draw_outlined_ellipse(d, (88, 174, 118, 212), (104, 62, 34, 255), 6)
+            draw_outlined_ellipse(d, (84, 198, 130, 228), (138, 82, 42, 255), 6)
+            draw_outlined_ellipse(d, (134, 166, 164, 204), (124, 76, 42, 255), 6)
+            draw_outlined_ellipse(d, (130, 190, 178, 220), (154, 94, 48, 255), 6)
+        else:
+            draw_outlined_ellipse(d, (98, 168, 128, 206), (104, 62, 34, 255), 6)
+            draw_outlined_ellipse(d, (96, 192, 142, 222), (138, 82, 42, 255), 6)
+            draw_outlined_ellipse(d, (124, 174, 154, 212), (124, 76, 42, 255), 6)
+            draw_outlined_ellipse(d, (122, 198, 170, 228), (154, 94, 48, 255), 6)
+        # 3/4 back-right tunic + belt
+        draw_outlined_ellipse(d, (82, 118, 172, 194), (206, 172, 102, 255), 6)
+        d.arc((90, 126, 162, 186), 205, 325, fill=(186, 152, 86, 255), width=5)
+        d.rectangle((84, 156, 170, 172), fill=(112, 64, 32, 255), outline=INK, width=4)
+        # 3/4 back-right head (no front eyes, ear + cheek silhouette)
+        draw_outlined_ellipse(d, (86, 54, 168, 132), (246, 196, 156, 255), 6)
+        draw_outlined_ellipse(d, (86, 82, 142, 128), (118, 66, 36, 255), 4)
+        draw_outlined_ellipse(d, (112, 84, 130, 106), (242, 178, 142, 255), 4)
+        # Pith helmet angled back-right
+        draw_outlined_ellipse(d, (78, 26, 170, 84), (246, 238, 208, 255), 6)
+        d.ellipse((94, 34, 148, 58), fill=(255, 252, 238, 255))
+        d.arc((80, 52, 168, 82), 10, 170, fill=(168, 122, 62, 255), width=8)
+        draw_outlined_ellipse(d, (64, 58, 184, 86), (236, 224, 186, 255), 5)
+
+    elif direction == "se":
+        # Boots (3/4 front-right stride)
+        if step == 0:
+            draw_outlined_ellipse(d, (88, 174, 118, 212), (104, 62, 34, 255), 6)
+            draw_outlined_ellipse(d, (84, 198, 132, 228), (138, 82, 42, 255), 6)
+            draw_outlined_ellipse(d, (132, 168, 162, 206), (124, 76, 42, 255), 6)
+            draw_outlined_ellipse(d, (130, 192, 178, 222), (154, 94, 48, 255), 6)
+        else:
+            draw_outlined_ellipse(d, (98, 170, 128, 208), (104, 62, 34, 255), 6)
+            draw_outlined_ellipse(d, (96, 194, 142, 224), (138, 82, 42, 255), 6)
+            draw_outlined_ellipse(d, (124, 174, 154, 212), (124, 76, 42, 255), 6)
+            draw_outlined_ellipse(d, (122, 198, 172, 228), (154, 94, 48, 255), 6)
+        # 3/4 front-right tunic + buckle shifted slightly right
+        draw_outlined_ellipse(d, (82, 118, 172, 194), (206, 172, 102, 255), 6)
+        d.arc((90, 126, 162, 186), 205, 325, fill=(235, 208, 142, 255), width=5)
+        d.rectangle((84, 156, 170, 172), fill=(112, 64, 32, 255), outline=INK, width=4)
+        d.rectangle((128, 154, 148, 174), fill=(242, 198, 56, 255), outline=INK, width=4)
+        # 3/4 front-right head
+        draw_outlined_ellipse(d, (84, 54, 168, 134), (246, 196, 156, 255), 6)
+        d.ellipse((110, 96, 128, 110), fill=(242, 142, 132, 190))
+        draw_cute_eye(d, 126, 86, 11, 2)
+        draw_cute_eye(d, 148, 86, 10, 2)
+        draw_outlined_ellipse(d, (140, 88, 158, 106), (242, 168, 132, 255), 4)
+        draw_outlined_ellipse(d, (114, 102, 142, 122), (118, 66, 36, 255), 4)
+        draw_outlined_ellipse(d, (136, 102, 164, 120), (118, 66, 36, 255), 4)
+        # Pith helmet
+        draw_outlined_ellipse(d, (78, 26, 170, 82), (246, 238, 208, 255), 6)
+        d.ellipse((94, 34, 146, 58), fill=(255, 252, 238, 255))
+        d.arc((80, 52, 168, 80), 10, 170, fill=(168, 122, 62, 255), width=8)
+        draw_outlined_ellipse(d, (64, 58, 184, 82), (236, 224, 186, 255), 5)
+        # Sabre held forward-right
+        draw_outlined_ellipse(d, (130, 128, 166, 158), (206, 172, 102, 255), 5)
+        draw_outlined_poly(d, [(158, 136), (196, 100), (206, 110), (166, 146)], (220, 236, 248, 255), 5)
+        d.ellipse((152, 134, 170, 152), fill=(242, 198, 56, 255), outline=INK, width=4)
+
+    save_supersampled(img, f"sabreman_{direction}_{pose}")
+
+
 def build_rhino() -> None:
     img, d = new_canvas(256)
     # Legs
@@ -424,6 +554,9 @@ def build_nasty(species_id: int, frame: int = 0) -> None:
 def main() -> int:
     for pose in ("walk1", "walk2", "sit"):
         build_sabreman(pose)
+    for direction in ("n", "s", "ne", "se"):
+        for pose in ("walk1", "walk2"):
+            build_sabreman_dir(pose, direction)
     build_sabreman_dead()
     for af in range(4):
         build_sabreman("attack", af)

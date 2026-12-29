@@ -10,6 +10,10 @@ var _flora_shadow_textures: Dictionary = {}
 var _decal_textures: Array[Texture2D] = []
 var _floor_tex: Texture2D = null
 var _sabreman_walk_tex: Array[Texture2D] = []
+var _sabreman_walk_n_tex: Array[Texture2D] = []
+var _sabreman_walk_s_tex: Array[Texture2D] = []
+var _sabreman_walk_ne_tex: Array[Texture2D] = []
+var _sabreman_walk_se_tex: Array[Texture2D] = []
 var _sabreman_atk_tex: Array[Texture2D] = []
 var _sabreman_sit_tex: Texture2D = null
 var _sabreman_dead_tex: Texture2D = null
@@ -95,6 +99,10 @@ func _load_textures() -> void:
 			_decal_textures.append(dt)
 
 	_sabreman_walk_tex = [_load_canvas_tex("sabreman_walk1"), _load_canvas_tex("sabreman_walk2")]
+	_sabreman_walk_n_tex = [_load_canvas_tex("sabreman_n_walk1"), _load_canvas_tex("sabreman_n_walk2")]
+	_sabreman_walk_s_tex = [_load_canvas_tex("sabreman_s_walk1"), _load_canvas_tex("sabreman_s_walk2")]
+	_sabreman_walk_ne_tex = [_load_canvas_tex("sabreman_ne_walk1"), _load_canvas_tex("sabreman_ne_walk2")]
+	_sabreman_walk_se_tex = [_load_canvas_tex("sabreman_se_walk1"), _load_canvas_tex("sabreman_se_walk2")]
 	_sabreman_atk_tex = [
 		_load_canvas_tex("sabreman_attack_0"),
 		_load_canvas_tex("sabreman_attack_1"),
@@ -417,10 +425,38 @@ func _process(delta: float) -> void:
 
 	# Sabreman
 	var s := _session.sabreman
-	var s_tex := _sabreman_walk_tex[s.anim_frame & 1]
+	var walk_f := s.anim_frame & 1
+	var s_tex := _sabreman_walk_tex[walk_f]
+	var s_flip := not s.actor.facing_right
+	match s.facing_dir:
+		SwSabremanSim.FacingDir.N:
+			s_tex = _sabreman_walk_n_tex[walk_f]
+			s_flip = false
+		SwSabremanSim.FacingDir.S:
+			s_tex = _sabreman_walk_s_tex[walk_f]
+			s_flip = false
+		SwSabremanSim.FacingDir.NE:
+			s_tex = _sabreman_walk_ne_tex[walk_f]
+			s_flip = false
+		SwSabremanSim.FacingDir.NW:
+			s_tex = _sabreman_walk_ne_tex[walk_f]
+			s_flip = true
+		SwSabremanSim.FacingDir.SE:
+			s_tex = _sabreman_walk_se_tex[walk_f]
+			s_flip = false
+		SwSabremanSim.FacingDir.SW:
+			s_tex = _sabreman_walk_se_tex[walk_f]
+			s_flip = true
+		SwSabremanSim.FacingDir.E:
+			s_tex = _sabreman_walk_tex[walk_f]
+			s_flip = false
+		SwSabremanSim.FacingDir.W:
+			s_tex = _sabreman_walk_tex[walk_f]
+			s_flip = true
 	var s_rot := 0.0
 	var s_mod := Color.WHITE
 	if s.life_state == SwSabremanSim.LifeState.HIT_FLYING or s.life_state == SwSabremanSim.LifeState.DEAD:
+		s_flip = not s.actor.facing_right
 		if s.hit_timer > 30:
 			var fall_t := clampf(float(55 - s.hit_timer) / 25.0, 0.0, 1.0)
 			s_rot = (-PI * 0.5 if s.hit_from_right else PI * 0.5) * fall_t
@@ -429,14 +465,16 @@ func _process(delta: float) -> void:
 			s_tex = _sabreman_dead_tex
 			s_mod = Color(1.0, 0.72, 0.72, 1.0) if ((s.hit_timer & 4) == 0) else Color.WHITE
 	elif s.is_attacking():
+		s_flip = not s.actor.facing_right
 		@warning_ignore("integer_division")
 		var af := clampi((SwConstants.ATTACK_DURATION_TICKS - s.attack_timer) / 4, 0, 3)
 		s_tex = _sabreman_atk_tex[af]
 	elif s.life_state == SwSabremanSim.LifeState.YELLOW_SITTING:
+		s_flip = not s.actor.facing_right
 		s_tex = _sabreman_sit_tex
 	_sabreman_sprite.texture = s_tex
 	_sabreman_sprite.rotation = s_rot
-	_sabreman_sprite.flip_h = not s.actor.facing_right
+	_sabreman_sprite.flip_h = s_flip
 	_sabreman_sprite.position = Vector2((s.actor.get_xf() + 7.0) * CORE_SCALE, (s.actor.get_yf() + 11.0) * CORE_SCALE)
 	_sabreman_sprite.visible = not s.is_respawn_blink_off()
 	_sabreman_shadow.position = _sabreman_sprite.position + Vector2(0.0, 42.0)

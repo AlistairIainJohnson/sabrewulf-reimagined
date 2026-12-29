@@ -5,6 +5,28 @@
   "description": "Record of original intellectual property, disassemblies, open-source tooling, audio, and art attributions. Personal non-commercial homage only.",
   "attributions": [
     {
+      "id": "sabrewulf_reimagined_code",
+      "category": "Reimagined Source Code & Tooling",
+      "name": "Sabre Wulf Reimagined (Codebase & Pipelines)",
+      "creators": [
+        "Alistair Johnson"
+      ],
+      "license": "MIT License",
+      "license_url": "LICENSE",
+      "usage_in_project": "All original GDScript simulation, rendering, UI, Cloudflare Worker leaderboard, shaders, and Python/Blender asset and audio pipeline code created for this project (excluding original 1984 Sabre Wulf IP and third-party dependencies listed below)."
+    },
+    {
+      "id": "sabrewulf_reimagined_assets",
+      "category": "Reimagined Art & Audio Assets",
+      "name": "Sabre Wulf Reimagined (Original HD Art & Audio)",
+      "creators": [
+        "Alistair Johnson"
+      ],
+      "license": "CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International)",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "usage_in_project": "Newly created HD sprites, flora tiles, normal maps, background textures, logo, and arranged audio/soundscape files in assets/ (excluding underlying 1984 Sabre Wulf IP and third-party fonts/soundfonts listed below)."
+    },
+    {
       "id": "sabrewulf_original_game",
       "category": "Original Game Concept & Intellectual Property",
       "name": "Sabre Wulf (1984)",

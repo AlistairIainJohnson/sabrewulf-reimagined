@@ -52,3 +52,29 @@ func test_orchid_warning_flash_phase() -> void:
 	s.orchid_timer = SwConstants.ORCHID_WARNING_TICKS - 6 # 144 & 8 == 0, 140 & 8 == 8
 	s.orchid_timer = 140
 	assert_false(s.is_orchid_warning_white_phase())
+
+func test_eight_way_facing_direction() -> void:
+	var s := SwSabremanSim.new()
+	s.reset_for_start(0xA8, 120, 100)
+	var empty_col: Array[Rect2i] = []
+	var cases := [
+		[Vector2i(1, 0), SwSabremanSim.FacingDir.E],
+		[Vector2i(1, -1), SwSabremanSim.FacingDir.NE],
+		[Vector2i(0, -1), SwSabremanSim.FacingDir.N],
+		[Vector2i(-1, -1), SwSabremanSim.FacingDir.NW],
+		[Vector2i(-1, 0), SwSabremanSim.FacingDir.W],
+		[Vector2i(-1, 1), SwSabremanSim.FacingDir.SW],
+		[Vector2i(0, 1), SwSabremanSim.FacingDir.S],
+		[Vector2i(1, 1), SwSabremanSim.FacingDir.SE],
+	]
+	for c in cases:
+		s.step(c[0], false, empty_col, true)
+		assert_eq(s.facing_dir, c[1])
+		# Releasing input preserves the last facing direction
+		s.step(Vector2i.ZERO, false, empty_col, true)
+		assert_eq(s.facing_dir, c[1])
+
+	# Purple orchid inversion faces the actual inverted movement direction
+	s.apply_orchid(SwConstants.OrchidEffectState.PURPLE_INVERT_INVULN)
+	s.step(Vector2i(0, -1), false, empty_col, true)
+	assert_eq(s.facing_dir, SwSabremanSim.FacingDir.S)
