@@ -1,4 +1,17 @@
-MIT License
+Sabre Wulf Reimagined — Licensing
+
+This repository separates licensing between original source code, original
+creative assets, third-party dependencies, and the original 1984 Sabre Wulf
+intellectual property (see `attributions.json` for the complete inventory).
+
+================================================================================
+1. Original Source Code (MIT License)
+================================================================================
+
+Applies to all original GDScript, JavaScript (Cloudflare Worker), GLSL shader,
+Python, and shell source code in `core/`, `game/`, `backend/`, `tools/`,
+`scripts/`, `schemas/`, `tests/`, and `web/` (excluding third-party addons
+under `addons/`).
 
 Copyright (c) 2026 Alistair Johnson
 
@@ -19,3 +32,27 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+================================================================================
+2. Original Creative Assets (CC BY-NC-SA 4.0)
+================================================================================
+
+Applies to original HD sprites, flora tiles, normal maps, background textures,
+logo artwork, orchestral/chamber arrangements, procedural soundscapes, and foley
+SFX created for this project under `assets/` (excluding third-party fonts such
+as `Metamorphous` and `Anonymous Pro` under OFL-1.1).
+
+License: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+Full text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+================================================================================
+3. Original 1984 Sabre Wulf IP & Third-Party Works
+================================================================================
+
+- Sabre Wulf (1984) game design, characters, 256-room labyrinth, and original
+  ZX Spectrum beeper motifs are Copyright © 1984 Ultimate Play the Game (Ashby
+  Computers & Graphics Ltd) / Rare Ltd (Microsoft), used here strictly as a
+  personal, non-commercial homage and technical reimagining.
+- Third-party engines, libraries, fonts, and soundfonts (`Godot`, `GUT`,
+  `Metamorphous`, `Anonymous Pro`, `GeneralUser GS`, `Blender`, Python tooling)
+  retain their respective licenses as listed in `attributions.json`.
